@@ -1,0 +1,22 @@
+name: Test MAXX content engine
+on:
+  pull_request:
+    paths:
+      - "skills/riverside-flow/**"
+      - ".github/workflows/test-maxx-content-engine.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  planner:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Focused unit tests
+        run: python -m unittest discover -s skills/riverside-flow/scripts -p test_maxx_plan.py
+      - name: Synthetic intake smoke test
+        run: python skills/riverside-flow/scripts/maxx_plan.py skills/riverside-flow/examples/maxx-intake.synthetic.json
