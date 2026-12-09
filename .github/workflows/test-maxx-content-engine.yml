@@ -17,6 +17,6 @@ jobs:
         with:
           python-version: "3.11"
       - name: Focused unit tests
-        run: python -m unittest discover -s skills/riverside-flow/scripts -p test_maxx_plan.py
+        run: python -m unittest discover -s skills/riverside-flow/scripts -p 'test_maxx_*.py'
       - name: Synthetic intake smoke test
         run: python skills/riverside-flow/scripts/maxx_plan.py skills/riverside-flow/examples/maxx-intake.synthetic.json
