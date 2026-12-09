@@ -110,4 +110,4 @@ HUMAN APPROVAL
 
 ## MAXX Authority Sprint extension
 
-For recurring expert-brand content and commercial sprint requests, load `ICM/MAXX-CONTENT-ENGINE.md` and `ICM/MAXX-OFFER.md`. Use the offline `scripts/maxx_plan.py` to prepare a bounded task plan from authorized, timecoded intake. This does not run agents, verify consent, edit media, or authorize publishing. Keep tenant data private and use existing ICM gates and routing. The existing Founder/Impact Story Sprint remains the default for mission/fundraising contexts.
+For recurring expert-brand content and commercial sprint requests, load `ICM/MAXX-CONTENT-ENGINE.md`, `ICM/MAXX-OFFER.md`, and `ICM/MAXX-RELEASE.md`. Use the offline `scripts/maxx_plan.py` to prepare a bounded task plan from authorized, timecoded intake. This does not run agents, verify consent, edit media, or authorize publishing. Keep tenant data private and use existing ICM gates and routing. The existing Founder/Impact Story Sprint remains the default for mission/fundraising contexts.
