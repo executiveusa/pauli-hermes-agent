@@ -1,0 +1,24 @@
+{
+  "tenant_id": "demo-tenant",
+  "recording_id": "demo-recording",
+  "transcript_version": "v1",
+  "consent_receipt_id": "synthetic-not-real-consent",
+  "rights_confirmed": true,
+  "participants_consented": true,
+  "processing_authorized": true,
+  "sensitive_material": false,
+  "source_provider": "manual",
+  "segments": [
+    {
+      "start_ms": 0,
+      "end_ms": 45000
+    },
+    {
+      "start_ms": 45000,
+      "end_ms": 90000
+    }
+  ],
+  "cta": "business_inquiry",
+  "budget_cents": 25000,
+  "estimated_cost_cents": 10000
+}
