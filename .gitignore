@@ -98,3 +98,8 @@ website/static/api/skills.json
 website/static/api/skills-meta.json
 models-dev-upstream/
 .claude/
+
+# Hermes runtime credentials (never commit)
+/~/.hermes/auth.json
+/~/.hermes/auth.lock
+**/.hermes/auth.json
