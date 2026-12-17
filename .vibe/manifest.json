@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 2,
+  "name": "vibe-engineering",
+  "version": "3.1.0",
+  "sourceCommit": null,
+  "source": "https://github.com/executiveusa/vibe-engineering",
+  "houseStandard": ".vibe/VIBE_HOUSE_STANDARD.md",
+  "houseSkill": ".vibe/skills/vibe-engineering/SKILL.md",
+  "stageSystem": ".vibe/stage-system.yaml",
+  "installedAt": "2026-12-17T10:32:06.651Z",
+  "mode": "brownfield",
+  "canonicalEntry": [
+    "AGENTS.md",
+    "ICMR.yaml",
+    "CONTEXT.md",
+    ".vibe/VIBE_HOUSE_STANDARD.md"
+  ],
+  "lifecycle": [
+    "INTENT",
+    "SPEC",
+    "PLAN",
+    "BUILD",
+    "PROOF",
+    "COUNCIL",
+    "JUDGE",
+    "SHIP",
+    "OPERATE"
+  ],
+  "adapters": [
+    "filesystem",
+    "claude-code",
+    "codex",
+    "cursor",
+    "opencode",
+    "cli",
+    "mcp",
+    "api"
+  ]
+}

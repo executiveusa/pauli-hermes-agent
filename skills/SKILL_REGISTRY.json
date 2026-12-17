@@ -27,7 +27,7 @@
   "black-swan-skills": {
     "path": "skills/black-swan-skills",
     "description": "Black swan research skills",
-    "required": true,
+    "required": false,
     "enabled": true
   },
   "hardened-longrun-subagent-harness": {

@@ -8,6 +8,7 @@ operators before performing sensitive actions.
 from __future__ import annotations
 
 import json
+import os
 import sys
 from pathlib import Path
 from typing import Dict, List, Tuple
@@ -73,7 +74,7 @@ def prompt_model_selection(clarify_callback=None, default: str | None = None) ->
             return choice
         except Exception:
             pass
-    if not sys.stdin or not sys.stdin.isatty():
+    if os.environ.get("HERMES_DASHBOARD_SESSION_TOKEN") or not sys.stdin or not sys.stdin.isatty():
         return default
     try:
         val = input(prompt).strip()
