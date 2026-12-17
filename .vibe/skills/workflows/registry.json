@@ -1,0 +1,1178 @@
+{
+  "version": "1.1",
+  "authority": "skills/vibe-engineering/SKILL.md",
+  "icm": [
+    "AGENTS.md",
+    "ICMR.yaml",
+    "CONTEXT.md"
+  ],
+  "stages": {
+    "INTENT": "w1-intake-to-spec",
+    "SPEC": "w1-intake-to-spec",
+    "PLAN": "w2-build",
+    "BUILD": "w2-build",
+    "PROOF": "w3-proof-and-review",
+    "COUNCIL": "w3-proof-and-review",
+    "JUDGE": "w3-proof-and-review",
+    "SHIP": "w4-ship-and-operate",
+    "OPERATE": "w4-ship-and-operate"
+  },
+  "workflows": [
+    {
+      "id": "w1-intake-to-spec",
+      "title": "Intake to spec",
+      "stages": [
+        "INTENT",
+        "SPEC"
+      ],
+      "terms": [
+        "idea",
+        "business",
+        "offer",
+        "interview",
+        "grill",
+        "brief",
+        "spec",
+        "prd",
+        "requirement",
+        "plan"
+      ],
+      "entry": "skills/workflows/w1-intake-to-spec/WORKFLOW.md",
+      "steps": [
+        {
+          "name": "Inspect ICM state",
+          "skill": "setup-vibe",
+          "source": "skills/setup-vibe/SKILL.md",
+          "tool": "Git + ICM"
+        },
+        {
+          "name": "Resolve decisions",
+          "skill": "grill",
+          "source": "skills/grill/SKILL.md",
+          "tool": "Focused interview"
+        },
+        {
+          "name": "Write acceptance criteria",
+          "skill": "spec",
+          "source": "src/skills/index.mjs",
+          "tool": "Specification"
+        },
+        {
+          "name": "Split measurable slices",
+          "skill": "tickets",
+          "source": "src/skills/index.mjs",
+          "tool": "ICM tasks"
+        }
+      ],
+      "specialists": [
+        "adhd"
+      ]
+    },
+    {
+      "id": "w2-build",
+      "title": "Plan and build",
+      "stages": [
+        "PLAN",
+        "BUILD"
+      ],
+      "terms": [
+        "build",
+        "code",
+        "implement",
+        "bug",
+        "feature",
+        "refactor",
+        "development",
+        "migration",
+        "app"
+      ],
+      "entry": "skills/workflows/w2-build/WORKFLOW.md",
+      "steps": [
+        {
+          "name": "Inspect repo and tests",
+          "skill": "setup-vibe",
+          "source": "skills/setup-vibe/SKILL.md",
+          "tool": "Git, CI"
+        },
+        {
+          "name": "Select a bounded slice",
+          "skill": "deep-work",
+          "source": "skills/deep-work/SKILL.md",
+          "tool": "Impact analysis"
+        },
+        {
+          "name": "Build test-first",
+          "skill": "build",
+          "source": "src/skills/index.mjs",
+          "tool": "Code editor and tests"
+        },
+        {
+          "name": "Verify the actual path",
+          "skill": "proof",
+          "source": "skills/proof/SKILL.md",
+          "tool": "Browser + integration tests"
+        }
+      ],
+      "specialists": [
+        "pauli-engineering",
+        "lauren-verify"
+      ]
+    },
+    {
+      "id": "w3-proof-and-review",
+      "title": "Proof and independent review",
+      "stages": [
+        "PROOF",
+        "COUNCIL",
+        "JUDGE"
+      ],
+      "terms": [
+        "review",
+        "audit",
+        "verify",
+        "test",
+        "quality",
+        "code review",
+        "security",
+        "ux",
+        "user journey",
+        "accessibility",
+        "usability",
+        "regression"
+      ],
+      "entry": "skills/workflows/w3-proof-and-review/WORKFLOW.md",
+      "steps": [
+        {
+          "name": "Automatic code review against exact revision",
+          "skill": "review",
+          "source": "src/skills/index.mjs",
+          "tool": "OpenCodeReview"
+        },
+        {
+          "name": "Walk success and failure paths",
+          "skill": "proof",
+          "source": "skills/proof/SKILL.md",
+          "tool": "Browser agent or Playwright"
+        },
+        {
+          "name": "Evaluate accessibility and usability",
+          "skill": "mobile-first-site-proof",
+          "source": "skills/mobile-first-site-proof/SKILL.md",
+          "tool": "UX audits"
+        },
+        {
+          "name": "Independent architecture, security and product review",
+          "skill": "project-review",
+          "source": "skills/project-review/SKILL.md",
+          "tool": "Different-model Council"
+        },
+        {
+          "name": "Judge receipts; never self-approve",
+          "skill": "ship",
+          "source": "skills/ship/SKILL.md",
+          "tool": "Judge HOLD/SHIP"
+        }
+      ],
+      "specialists": [
+        "open-code-review",
+        "wondel-ux",
+        "gotalab-uxaudit",
+        "lauren-verify",
+        "ponytail"
+      ]
+    },
+    {
+      "id": "w4-ship-and-operate",
+      "title": "Ship and operate",
+      "stages": [
+        "SHIP",
+        "OPERATE"
+      ],
+      "terms": [
+        "release",
+        "ship",
+        "deploy",
+        "launch",
+        "production",
+        "monitor",
+        "incident",
+        "rollback"
+      ],
+      "entry": "skills/workflows/w4-ship-and-operate/WORKFLOW.md",
+      "steps": [
+        {
+          "name": "Confirm evidence and authority",
+          "skill": "ship",
+          "source": "skills/ship/SKILL.md",
+          "tool": "ICM Judge"
+        },
+        {
+          "name": "Deploy pinned SHA with rollback",
+          "skill": "ship",
+          "source": "skills/ship/SKILL.md",
+          "tool": "Existing CI"
+        },
+        {
+          "name": "Verify the live site",
+          "skill": "proof",
+          "source": "skills/proof/SKILL.md",
+          "tool": "Browser smoke test"
+        },
+        {
+          "name": "Preserve operational evidence",
+          "skill": "handoff",
+          "source": "src/skills/index.mjs",
+          "tool": "ICM operations"
+        }
+      ],
+      "specialists": []
+    },
+    {
+      "id": "w5-web-design",
+      "title": "Vibe design (web, product and brand)",
+      "stages": [
+        "SPEC",
+        "BUILD",
+        "PROOF",
+        "COUNCIL"
+      ],
+      "terms": [
+        "design",
+        "website",
+        "ui",
+        "ux design",
+        "hero",
+        "landing",
+        "frontend",
+        "motion",
+        "animation",
+        "layout",
+        "figma",
+        "visual",
+        "dashboard",
+        "brand kit",
+        "logo",
+        "wireframe",
+        "launch",
+        "redesign",
+        "landing page",
+        "scroll site",
+        "parallax",
+        "scrollytelling",
+        "layered hero"
+      ],
+      "entry": "skills/workflows/w5-web-design/WORKFLOW.md",
+      "steps": [
+        {
+          "name": "Grill the brief",
+          "skill": "grill",
+          "source": "skills/workflows/w5-web-design/stages/01_grill/CONTEXT.md",
+          "tool": "Capture file + one question at a time"
+        },
+        {
+          "name": "Validate a new concept",
+          "skill": "validation",
+          "source": "skills/workflows/w5-web-design/stages/02_validate/CONTEXT.md",
+          "tool": "Web research"
+        },
+        {
+          "name": "References and type",
+          "skill": "research",
+          "source": "skills/workflows/w5-web-design/stages/03_references/CONTEXT.md",
+          "tool": "godly.design / Awwwards / Refero MCP"
+        },
+        {
+          "name": "Journey and wireframe",
+          "skill": "wireframe",
+          "source": "skills/workflows/w5-web-design/stages/04_wireframe/CONTEXT.md",
+          "tool": "Greyscale HTML or SVG"
+        },
+        {
+          "name": "Brand kit and launch pack",
+          "skill": "brand-kit",
+          "source": "skills/workflows/w5-web-design/stages/05_brand-kit/CONTEXT.md",
+          "tool": "brand-kit-builder- launch kit"
+        },
+        {
+          "name": "Build and cook",
+          "skill": "cook",
+          "source": "skills/workflows/w5-web-design/stages/06_build/CONTEXT.md",
+          "tool": "Cook loop with fresh critics"
+        },
+        {
+          "name": "Gauntlet",
+          "skill": "icm-awwwards-taste-gauntlet-audit",
+          "source": "skills/workflows/w5-web-design/stages/07_gauntlet/CONTEXT.md",
+          "tool": "Separate reviewer + browser"
+        }
+      ],
+      "specialists": [
+        "inspo",
+        "designspells",
+        "refero",
+        "details",
+        "emil",
+        "uncodixfy",
+        "taste",
+        "impeccable",
+        "native-feel",
+        "stageshow",
+        "wondel-ux",
+        "awwwards-mcp",
+        "godly",
+        "rea",
+        "replica-skill",
+        "leonxlnx-taste",
+        "scroll-world"
+      ]
+    },
+    {
+      "id": "w6-copy-and-voice",
+      "title": "Copy and voice",
+      "stages": [
+        "SPEC",
+        "BUILD",
+        "PROOF"
+      ],
+      "terms": [
+        "write",
+        "copy",
+        "rewrite",
+        "marketing",
+        "voice",
+        "story",
+        "email",
+        "content",
+        "prose"
+      ],
+      "entry": "skills/workflows/w6-copy-and-voice/WORKFLOW.md",
+      "steps": [
+        {
+          "name": "Validate facts and audience",
+          "skill": "research",
+          "source": "src/skills/index.mjs",
+          "tool": "Source materials"
+        },
+        {
+          "name": "Rewrite in intended voice",
+          "skill": "human-voice",
+          "source": "skills/human-voice/SKILL.md",
+          "tool": "Human Voice"
+        },
+        {
+          "name": "Remove slop and invented claims",
+          "skill": "stop-slop",
+          "source": "skills/stop-slop/SKILL.md",
+          "tool": "Editorial review"
+        },
+        {
+          "name": "Confirm result with owner",
+          "skill": "proof",
+          "source": "skills/proof/SKILL.md",
+          "tool": "Human proof"
+        }
+      ],
+      "specialists": [
+        "no-ai-slop"
+      ]
+    },
+    {
+      "id": "w7-research-and-skill-making",
+      "title": "Research and skill sourcing",
+      "stages": [
+        "INTENT",
+        "SPEC",
+        "PLAN"
+      ],
+      "terms": [
+        "research",
+        "source",
+        "github",
+        "skills",
+        "repository",
+        "find",
+        "study",
+        "compare",
+        "license",
+        "skill"
+      ],
+      "entry": "skills/workflows/w7-research-and-skill-making/WORKFLOW.md",
+      "steps": [
+        {
+          "name": "Identify factual decision",
+          "skill": "research",
+          "source": "src/skills/index.mjs",
+          "tool": "Primary sources"
+        },
+        {
+          "name": "Verify source/version/license/security",
+          "skill": "project-review",
+          "source": "skills/project-review/SKILL.md",
+          "tool": "Source audit"
+        },
+        {
+          "name": "Link capability without cloning its instructions",
+          "skill": "agent-docs",
+          "source": "src/skills/index.mjs",
+          "tool": "Source registry"
+        },
+        {
+          "name": "Propose reviewed promotion",
+          "skill": "spec",
+          "source": "src/skills/index.mjs",
+          "tool": "ICM source ledger"
+        }
+      ],
+      "specialists": []
+    },
+    {
+      "id": "w8-media-gen",
+      "title": "Media generation",
+      "stages": [
+        "SPEC",
+        "BUILD",
+        "PROOF"
+      ],
+      "terms": [
+        "image",
+        "video",
+        "audio",
+        "render",
+        "creative",
+        "generate media",
+        "music"
+      ],
+      "entry": "skills/workflows/w8-media-gen/WORKFLOW.md",
+      "steps": [
+        {
+          "name": "Set budget and rights",
+          "skill": "spec",
+          "source": "src/skills/index.mjs",
+          "tool": "Creative brief"
+        },
+        {
+          "name": "Choose available generation engine",
+          "skill": "research",
+          "source": "src/skills/index.mjs",
+          "tool": "Media connector"
+        },
+        {
+          "name": "Generate with provenance",
+          "skill": "build",
+          "source": "src/skills/index.mjs",
+          "tool": "Media pipeline"
+        },
+        {
+          "name": "Inspect output and distribution rights",
+          "skill": "proof",
+          "source": "skills/proof/SKILL.md",
+          "tool": "Asset preview"
+        }
+      ],
+      "specialists": []
+    },
+    {
+      "id": "w9-decks-docs",
+      "title": "Decks and documents",
+      "stages": [
+        "SPEC",
+        "BUILD",
+        "PROOF"
+      ],
+      "terms": [
+        "pdf",
+        "presentation",
+        "slide",
+        "deck",
+        "doc",
+        "document",
+        "report",
+        "spreadsheet",
+        "diagram"
+      ],
+      "entry": "skills/workflows/w9-decks-docs/WORKFLOW.md",
+      "steps": [
+        {
+          "name": "Set audience and evidence bar",
+          "skill": "spec",
+          "source": "src/skills/index.mjs",
+          "tool": "Source brief"
+        },
+        {
+          "name": "Build requested format",
+          "skill": "build",
+          "source": "src/skills/index.mjs",
+          "tool": "Format engine"
+        },
+        {
+          "name": "Inspect rendered artifact",
+          "skill": "proof",
+          "source": "skills/proof/SKILL.md",
+          "tool": "Document preview"
+        }
+      ],
+      "specialists": []
+    }
+  ],
+  "sources": [
+    {
+      "id": "inspo",
+      "title": "Inspo MCP",
+      "url": "https://inspomcp.dev/api/mcp",
+      "workflow": "w5-web-design",
+      "kind": "mcp",
+      "status": "optional",
+      "warning": "Hosted service receives queries; inspect privacy and permissions"
+    },
+    {
+      "id": "designspells",
+      "title": "Design Spells",
+      "url": "https://designspells.com/",
+      "workflow": "w5-web-design",
+      "kind": "inspiration",
+      "status": "reference",
+      "warning": null
+    },
+    {
+      "id": "refero",
+      "title": "Refero",
+      "url": "https://refero.design/",
+      "workflow": "w5-web-design",
+      "kind": "inspiration",
+      "status": "Respect paid reference service licensing",
+      "warning": null
+    },
+    {
+      "id": "details",
+      "title": "Details inspiration",
+      "url": "https://www.details.so/inspo",
+      "workflow": "w5-web-design",
+      "kind": "inspiration",
+      "status": "reference",
+      "warning": null
+    },
+    {
+      "id": "emil",
+      "title": "Emil Kowalski skills",
+      "url": "https://github.com/emilkowalski/skills",
+      "workflow": "w5-web-design",
+      "kind": "skill",
+      "status": "reference",
+      "warning": null
+    },
+    {
+      "id": "uncodixfy",
+      "title": "Uncodixfy",
+      "url": "https://github.com/executiveusa/pauli-Uncodixfy",
+      "workflow": "w5-web-design",
+      "kind": "skill",
+      "status": "reference",
+      "warning": null
+    },
+    {
+      "id": "taste",
+      "title": "Pauli Taste",
+      "url": "https://github.com/executiveusa/pauli-taste-skill",
+      "workflow": "w5-web-design",
+      "kind": "skill",
+      "status": "reference",
+      "warning": null
+    },
+    {
+      "id": "impeccable",
+      "title": "Impeccable",
+      "url": "https://github.com/pbakaus/impeccable",
+      "workflow": "w5-web-design",
+      "kind": "skill",
+      "status": "quarantined",
+      "warning": "Previous installation scan reported Critical Risk: do not execute before independent audit"
+    },
+    {
+      "id": "adhd",
+      "title": "I Have ADHD",
+      "url": "https://github.com/ayghri/i-have-adhd",
+      "workflow": "w1-intake-to-spec",
+      "kind": "skill",
+      "status": "reference",
+      "warning": null
+    },
+    {
+      "id": "gsap",
+      "title": "GSAP",
+      "url": "https://github.com/greensock/GSAP",
+      "workflow": "w5-web-design",
+      "kind": "library",
+      "status": "project-only",
+      "warning": null
+    },
+    {
+      "id": "design-skills",
+      "title": "Design skills",
+      "url": "https://github.com/ihlamury/design-skills",
+      "workflow": "w5-web-design",
+      "kind": "skill",
+      "status": "reference",
+      "warning": null
+    },
+    {
+      "id": "design-ui-ux",
+      "title": "Design UI UX",
+      "url": "https://github.com/ytx-readings/design-ui-ux",
+      "workflow": "w5-web-design",
+      "kind": "skill",
+      "status": "unavailable",
+      "warning": "Repository access previously failed"
+    },
+    {
+      "id": "no-ai-slop",
+      "title": "No AI Slop",
+      "url": "https://github.com/realrossmanngroup/no_ai_slop_writing_rules",
+      "workflow": "w6-copy-and-voice",
+      "kind": "skill",
+      "status": "reference",
+      "warning": null
+    },
+    {
+      "id": "native-feel",
+      "title": "Native Feel",
+      "url": "https://github.com/yetone/native-feel-skill",
+      "workflow": "w5-web-design",
+      "kind": "skill",
+      "status": "reference",
+      "warning": null
+    },
+    {
+      "id": "ponytail",
+      "title": "Ponytail",
+      "url": "https://github.com/DietrichGebert/ponytail",
+      "workflow": "w3-proof-and-review",
+      "kind": "skill",
+      "status": "reference",
+      "warning": null
+    },
+    {
+      "id": "cinematic",
+      "title": "Cinematic site components",
+      "url": "https://github.com/robonuggets/cinematic-site-components",
+      "workflow": "w5-web-design",
+      "kind": "library",
+      "status": "project-only",
+      "warning": null
+    },
+    {
+      "id": "stageshow",
+      "title": "StageShow",
+      "url": "https://github.com/benjitaylor/skills/tree/main/stageshow",
+      "workflow": "w5-web-design",
+      "kind": "skill",
+      "status": "reference",
+      "warning": null
+    },
+    {
+      "id": "wondel-ux",
+      "title": "Wondel UX heuristics",
+      "url": "https://github.com/wondelai/skills/blob/main/ux-heuristics/SKILL.md",
+      "workflow": "w3-proof-and-review",
+      "kind": "skill",
+      "status": "reference",
+      "warning": null
+    },
+    {
+      "id": "gotalab-uxaudit",
+      "title": "Gotalab UXAudit",
+      "url": "https://github.com/gotalab/uxaudit/blob/main/skills/uxaudit/SKILL.md",
+      "workflow": "w3-proof-and-review",
+      "kind": "skill",
+      "status": "reference",
+      "warning": null
+    },
+    {
+      "id": "lauren-verify",
+      "title": "Lauren Tan verification example",
+      "url": "https://github.com/poteto/verification-skill-example",
+      "workflow": "w3-proof-and-review",
+      "kind": "example",
+      "status": "reference",
+      "warning": "Example lacks runnable browser driver; adapt as pattern"
+    },
+    {
+      "id": "pauli-engineering",
+      "title": "Pauli engineering skills",
+      "url": "https://github.com/executiveusa/pauli-agent-skills-2026",
+      "workflow": "w2-build",
+      "kind": "skill-pack",
+      "status": "canonical",
+      "warning": null
+    },
+    {
+      "id": "open-code-review",
+      "title": "OpenCodeReview",
+      "url": "https://github.com/executiveusa/open-code-review",
+      "workflow": "w3-proof-and-review",
+      "kind": "review-engine",
+      "status": "canonical",
+      "warning": null
+    },
+    {
+      "id": "awwwards-mcp",
+      "title": "Awwwards MCP + nine companion design skills",
+      "url": "https://github.com/INSANE0777/Awwwards-mcp",
+      "workflow": "w5-web-design",
+      "kind": "mcp",
+      "status": "optional",
+      "warning": "Source commit 0560b94e646db37edcdba5249beeabf8c58ba6c7 (v1.20.0); companion nine skills at https://github.com/INSANE0777/awwwards-skills tag skills-v2026.11.16. Source code MIT; Awwwards content personal/non-commercial inspiration only. No auto-execution, crawling, captures, installation or copying; use one relevant upstream skill on demand."
+    },
+    {
+      "id": "godly",
+      "title": "Godly (website inspiration)",
+      "url": "https://godly.design/",
+      "workflow": "w5-web-design",
+      "kind": "inspiration",
+      "status": "reference",
+      "warning": "Owner's first reference stop. Not reachable from the agent sandbox proxy on 2026-12-08; open it in an allowed browser lane or ask the owner for links. Do not scrape."
+    },
+    {
+      "id": "awwwards-best-fonts",
+      "title": "Awwwards best fonts collection",
+      "url": "https://www.awwwards.com/awwwards/collections/best-fonts/",
+      "workflow": "w5-web-design",
+      "kind": "inspiration",
+      "status": "reference",
+      "warning": "Type shortlist source for stage 03. Not reachable from the agent sandbox proxy on 2026-12-08. Record each face's licence before use."
+    },
+    {
+      "id": "rea",
+      "title": "rea (reverse-engineer anything)",
+      "url": "https://github.com/morluto/rea",
+      "workflow": "w5-web-design",
+      "kind": "skill",
+      "status": "optional",
+      "warning": "Commit 29b93d8, MIT. Study flows and structure only, on public pages or the owner's own products; its disclaimer forbids reproducing protected code or assets. Not installed; install needs owner approval."
+    },
+    {
+      "id": "replica-skill",
+      "title": "Replica skill (clean-room app rebuild)",
+      "url": "https://github.com/Jakeschincariol/replica-skill",
+      "workflow": "w5-web-design",
+      "kind": "skill",
+      "status": "optional",
+      "warning": "Commit 77c9436, MIT. Recon and architect steps for flows only; rebuilds what an app does, never what it owns. Not installed; install needs owner approval."
+    },
+    {
+      "id": "leonxlnx-taste",
+      "title": "Leonxlnx taste-skill (principles adapted)",
+      "url": "https://github.com/Leonxlnx/taste-skill",
+      "workflow": "w5-web-design",
+      "kind": "skill",
+      "status": "reference",
+      "warning": "Commit 952435f, MIT. High-level principles rewritten in w5-web-design/_shared/taste-principles.md for generating options only; never a judge; its scripts and style rules are not used."
+    },
+    {
+      "id": "scroll-craft",
+      "title": "ScrollCraft (Nate Herk)",
+      "url": "https://github.com/nateherkai/scroll-craft",
+      "workflow": "w5-web-design",
+      "kind": "skill",
+      "status": "reference",
+      "warning": "Commit 75d81f7 (0.3.1), MIT. Vendored unchanged at skills/scroll-world/vendor/scroll-craft/; its kie.ai generator needs KIE_AI_API_KEY and spends money."
+    },
+    {
+      "id": "pauli-scroll-world",
+      "title": "Pauli Scroll World",
+      "url": "https://github.com/executiveusa/pauli-scroll-world",
+      "workflow": "w5-web-design",
+      "kind": "skill",
+      "status": "reference",
+      "warning": "Commit 4c34e4a, MIT (fork of oso95/scroll-world by cyw). Its scroll-world skill is vendored at skills/scroll-world/vendor/scroll-world/; cosmos-studio and the social stages are not used."
+    },
+    {
+      "id": "nano-banana-3",
+      "title": "Gemini Nano Banana 3 image model",
+      "url": "https://ai.google.dev/gemini-api/docs/image-generation",
+      "workflow": "w5-web-design",
+      "kind": "api",
+      "status": "optional",
+      "warning": "Paid Google API; key from $GEMINI_API_KEY only. Model facts checked 2026-12-09 in skills/scroll-world/_shared/gemini.md. Requests sent with store=false. Spend needs the owner's approved asset plan."
+    }
+  ],
+  "review": {
+    "codeEngine": "open-code-review",
+    "automaticGate": "src/journey/automatic-gates.mjs",
+    "candidateCommand": "ocr review --from <base> --to <candidate>",
+    "independence": "Different agent, different model family; no self approval.",
+    "judge": "SHIP or HOLD only after evidence and owner authority"
+  },
+  "localSkills": [
+    {
+      "id": "contagious-campaign-director",
+      "title": "Contagious Campaign Director",
+      "workflow": "w1-intake-to-spec",
+      "when": "Optional ethical growth research and bounded experiments; no autonomous publishing",
+      "path": "skills/contagious-campaign-director/SKILL.md",
+      "kind": "in-repository",
+      "status": "canonical",
+      "activation": "at-step"
+    },
+    {
+      "id": "cook",
+      "title": "Cook / comparison gauntlet",
+      "workflow": "w5-web-design",
+      "when": "Only when a named visual bar, permitted budget and independent critics are required",
+      "path": "skills/cook/SKILL.md",
+      "kind": "in-repository",
+      "status": "canonical",
+      "activation": "at-step"
+    },
+    {
+      "id": "reanimate",
+      "title": "Reanimate / motion clone and verify",
+      "workflow": "w5-web-design",
+      "when": "Only when the owner asks to recreate a reference animation as original, restyled motion and a frame-by-frame comparison is needed",
+      "path": "skills/reanimate/SKILL.md",
+      "kind": "in-repository",
+      "status": "canonical",
+      "activation": "at-step"
+    },
+    {
+      "id": "peakcut",
+      "title": "PeakCut / long video to vertical clips",
+      "workflow": "w8-media-gen",
+      "when": "Only when the owner asks to cut a long video into captioned vertical clips and a hosted PeakCut instance is available",
+      "path": "skills/video/peakcut/SKILL.md",
+      "id": "craft-anything",
+      "title": "Craft Anything / study a site, app or game and rebuild it as the owner's own",
+      "workflow": "w5-web-design",
+      "when": "Only when the owner asks to study how an existing website, app or game works, or to rebuild one as the owner's own version, and a recorded capture checked against the original is needed",
+      "path": "skills/craft-anything/SKILL.md",
+      "kind": "in-repository",
+      "status": "canonical",
+      "activation": "at-step"
+    },
+    {
+      "id": "deep-work",
+      "title": "Deep Work",
+      "workflow": "w2-build",
+      "when": "When large tasks need bounded proof and completion gates",
+      "path": "skills/deep-work/SKILL.md",
+      "kind": "in-repository",
+      "status": "canonical",
+      "activation": "at-step"
+    },
+    {
+      "id": "emotion-design",
+      "title": "Emotion Design",
+      "workflow": "w6-copy-and-voice",
+      "when": "Optional ethical growth research and bounded experiments; no autonomous publishing",
+      "path": "skills/emotion-design/SKILL.md",
+      "kind": "in-repository",
+      "status": "canonical",
+      "activation": "at-step"
+    },
+    {
+      "id": "event-activation-rsvp",
+      "title": "Event activation and RSVP",
+      "workflow": "w1-intake-to-spec",
+      "when": "When a bounded event or registration workflow is specified",
+      "path": "skills/event-activation-rsvp/SKILL.md",
+      "kind": "in-repository",
+      "status": "canonical",
+      "activation": "at-step"
+    },
+    {
+      "id": "grill",
+      "title": "Grill interview",
+      "workflow": "w1-intake-to-spec",
+      "when": "When a decision-changing unknown remains",
+      "path": "skills/grill/SKILL.md",
+      "kind": "in-repository",
+      "status": "canonical",
+      "activation": "at-step"
+    },
+    {
+      "id": "grill-me-meeting-adapter",
+      "title": "Grill-me meeting adapter",
+      "workflow": "w1-intake-to-spec",
+      "when": "When intake comes from an existing meeting conversation",
+      "path": "skills/grill-me-meeting-adapter/SKILL.md",
+      "kind": "in-repository",
+      "status": "canonical",
+      "activation": "at-step"
+    },
+    {
+      "id": "guerrilla-field-activations",
+      "title": "Guerrilla Field Activations",
+      "workflow": "w7-research-and-skill-making",
+      "when": "Optional ethical growth research and bounded experiments; no autonomous publishing",
+      "path": "skills/guerrilla-field-activations/SKILL.md",
+      "kind": "in-repository",
+      "status": "canonical",
+      "activation": "at-step"
+    },
+    {
+      "id": "human-voice",
+      "title": "Human Voice",
+      "workflow": "w6-copy-and-voice",
+      "when": "When written content must preserve a real voice and verified claims",
+      "path": "skills/human-voice/SKILL.md",
+      "kind": "in-repository",
+      "status": "canonical",
+      "activation": "at-step"
+    },
+    {
+      "id": "icm-awwwards-taste-gauntlet-audit",
+      "title": "Awwwards design gauntlet",
+      "workflow": "w5-web-design",
+      "when": "For the mandatory website design challenge at Council",
+      "path": "skills/icm-awwwards-taste-gauntlet-audit/SKILL.md",
+      "kind": "in-repository",
+      "status": "canonical",
+      "activation": "at-step"
+    },
+    {
+      "id": "icmr-universal-compiler",
+      "title": "ICMR Universal Compiler",
+      "workflow": "w1-intake-to-spec",
+      "when": "Step 0 for correct project topology and stage selection",
+      "path": "skills/icmr-universal-compiler/SKILL.md",
+      "kind": "in-repository",
+      "status": "canonical",
+      "activation": "at-step"
+    },
+    {
+      "id": "loop-engineering",
+      "title": "Loop Engineering",
+      "workflow": "w2-build",
+      "when": "For bounded long-running execution with persisted handoff",
+      "path": "skills/loop-engineering/SKILL.md",
+      "kind": "in-repository",
+      "status": "canonical",
+      "activation": "at-step"
+    },
+    {
+      "id": "master-mode",
+      "title": "Master Mode",
+      "workflow": "w1-intake-to-spec",
+      "when": "Owner-authorized control tower; request assignment through Instinct only",
+      "path": "skills/master-mode/SKILL.md",
+      "kind": "in-repository",
+      "status": "canonical",
+      "activation": "at-step"
+    },
+    {
+      "id": "mobile-first-site-proof",
+      "title": "Mobile First Site Proof",
+      "workflow": "w3-proof-and-review",
+      "when": "When a web product needs real responsive/behavioral release evidence",
+      "path": "skills/mobile-first-site-proof/SKILL.md",
+      "kind": "in-repository",
+      "status": "canonical",
+      "activation": "at-step"
+    },
+    {
+      "id": "multiverse-proof",
+      "title": "Multiverse Proof",
+      "workflow": "w3-proof-and-review",
+      "when": "When stateful behavior needs seeded fault and recovery tests",
+      "path": "skills/multiverse-proof/SKILL.md",
+      "kind": "in-repository",
+      "status": "canonical",
+      "activation": "at-step"
+    },
+    {
+      "id": "practical-value-engine",
+      "title": "Practical Value Engine",
+      "workflow": "w6-copy-and-voice",
+      "when": "Optional ethical growth research and bounded experiments; no autonomous publishing",
+      "path": "skills/practical-value-engine/SKILL.md",
+      "kind": "in-repository",
+      "status": "canonical",
+      "activation": "at-step"
+    },
+    {
+      "id": "preserve-standards-forget-style",
+      "title": "Preserve Standards Forget Style",
+      "workflow": "w5-web-design",
+      "when": "Before design, preserve standards without copying another brand",
+      "path": "skills/preserve-standards-forget-style/SKILL.md",
+      "kind": "in-repository",
+      "status": "canonical",
+      "activation": "at-step"
+    },
+    {
+      "id": "project-review",
+      "title": "Project Review",
+      "workflow": "w3-proof-and-review",
+      "when": "Independent final security, bug, injection and system review",
+      "path": "skills/project-review/SKILL.md",
+      "kind": "in-repository",
+      "status": "canonical",
+      "activation": "at-step"
+    },
+    {
+      "id": "proof",
+      "title": "Proof",
+      "workflow": "w3-proof-and-review",
+      "when": "Any consequential completion or release claim",
+      "path": "skills/proof/SKILL.md",
+      "kind": "in-repository",
+      "status": "canonical",
+      "activation": "at-step"
+    },
+    {
+      "id": "public-proof",
+      "title": "Public Proof",
+      "workflow": "w6-copy-and-voice",
+      "when": "Optional ethical growth research and bounded experiments; no autonomous publishing",
+      "path": "skills/public-proof/SKILL.md",
+      "kind": "in-repository",
+      "status": "canonical",
+      "activation": "at-step"
+    },
+    {
+      "id": "setup-vibe",
+      "title": "Setup Vibe",
+      "workflow": "w1-intake-to-spec",
+      "when": "Before first changes to an existing governed repository",
+      "path": "skills/setup-vibe/SKILL.md",
+      "kind": "in-repository",
+      "status": "canonical",
+      "activation": "at-step"
+    },
+    {
+      "id": "ship",
+      "title": "Ship",
+      "workflow": "w4-ship-and-operate",
+      "when": "Only after Judge, owner and rollback gates pass",
+      "path": "skills/ship/SKILL.md",
+      "kind": "in-repository",
+      "status": "canonical",
+      "activation": "at-step"
+    },
+    {
+      "id": "social-currency-lab",
+      "title": "Social Currency Lab",
+      "workflow": "w6-copy-and-voice",
+      "when": "Optional ethical growth research and bounded experiments; no autonomous publishing",
+      "path": "skills/social-currency-lab/SKILL.md",
+      "kind": "in-repository",
+      "status": "canonical",
+      "activation": "at-step"
+    },
+    {
+      "id": "stop-slop",
+      "title": "Stop Slop",
+      "workflow": "w6-copy-and-voice",
+      "when": "When reviewing generic defaults or unsupported claims",
+      "path": "skills/stop-slop/SKILL.md",
+      "kind": "in-repository",
+      "status": "canonical",
+      "activation": "at-step"
+    },
+    {
+      "id": "story-carrier",
+      "title": "Story Carrier",
+      "workflow": "w6-copy-and-voice",
+      "when": "Optional ethical growth research and bounded experiments; no autonomous publishing",
+      "path": "skills/story-carrier/SKILL.md",
+      "kind": "in-repository",
+      "status": "canonical",
+      "activation": "at-step"
+    },
+    {
+      "id": "third-party/refero-design",
+      "title": "Refero Design",
+      "workflow": "w5-web-design",
+      "when": "When targeted external design references materially improve the brief",
+      "path": "skills/third-party/refero-design/SKILL.md",
+      "kind": "in-repository",
+      "status": "canonical",
+      "activation": "at-step"
+    },
+    {
+      "id": "third-party/starnet-refero-research",
+      "title": "StarNet Refero Research",
+      "workflow": "w5-web-design",
+      "when": "For its scoped design research workflow, not universal authority",
+      "path": "skills/third-party/starnet-refero-research/SKILL.md",
+      "kind": "in-repository",
+      "status": "canonical",
+      "activation": "at-step"
+    },
+    {
+      "id": "trigger-design",
+      "title": "Trigger Design",
+      "workflow": "w6-copy-and-voice",
+      "when": "Optional ethical growth research and bounded experiments; no autonomous publishing",
+      "path": "skills/trigger-design/SKILL.md",
+      "kind": "in-repository",
+      "status": "canonical",
+      "activation": "at-step"
+    },
+    {
+      "id": "vibe",
+      "title": "Vibe alias",
+      "workflow": "w1-intake-to-spec",
+      "when": "Legacy/compatibility entry; defer to the canonical House Skill",
+      "path": "skills/vibe/SKILL.md",
+      "kind": "in-repository",
+      "status": "canonical",
+      "activation": "at-step"
+    },
+    {
+      "id": "vibe-engineering",
+      "title": "Vibe House Skill",
+      "workflow": "w1-intake-to-spec",
+      "when": "Canonical method router, always authoritative",
+      "path": "skills/vibe-engineering/SKILL.md",
+      "kind": "in-repository",
+      "status": "canonical",
+      "activation": "at-step"
+    },
+    {
+      "id": "visual-independence-governor",
+      "title": "Visual Independence Governor",
+      "workflow": "w5-web-design",
+      "when": "When a design must stay distinctive and on-brand",
+      "path": "skills/visual-independence-governor/SKILL.md",
+      "kind": "in-repository",
+      "status": "canonical",
+      "activation": "at-step"
+    },
+    {
+      "id": "word-of-mouth-experiment-loop",
+      "title": "Word Of Mouth Experiment Loop",
+      "workflow": "w7-research-and-skill-making",
+      "when": "Optional ethical growth research and bounded experiments; no autonomous publishing",
+      "path": "skills/word-of-mouth-experiment-loop/SKILL.md",
+      "kind": "in-repository",
+      "status": "canonical",
+      "activation": "at-step"
+    },
+    {
+      "id": "word-of-mouth-site-audit",
+      "title": "Word Of Mouth Site Audit",
+      "workflow": "w7-research-and-skill-making",
+      "when": "Optional ethical growth research and bounded experiments; no autonomous publishing",
+      "path": "skills/word-of-mouth-site-audit/SKILL.md",
+      "kind": "in-repository",
+      "status": "canonical",
+      "activation": "at-step"
+    },
+    {
+      "id": "scroll-world",
+      "title": "Scroll world (layered and 3D scroll sites)",
+      "workflow": "w5-web-design",
+      "when": "Scroll-led, layered or 3D scroll pages; runs as W5 stage 06's build. Paid image calls need the owner's approved asset plan",
+      "path": "skills/scroll-world/SKILL.md",
+      "kind": "in-repository",
+      "status": "canonical",
+      "activation": "at-step"
+    }
+  ],
+  "sourceCoverage": {
+    "inRepositorySkills": 34,
+    "externalReferences": 31,
+    "workflowFiles": 9,
+    "policy": "The registry stores pointers only; original full skills and workflow source remain canonical and are read when invoked."
+  }
+}
