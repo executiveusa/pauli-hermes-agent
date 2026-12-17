@@ -1,0 +1,9 @@
+{"kind": "intake", "text": "Accepted: lane=video risk=GREEN", "payload": {"lane": "video", "risk": "GREEN"}, "job": "job_20261217_0001", "ts": "2026-12-17T20:45:23Z"}
+{"kind": "progress", "text": "Lane 'video' has no target configured (HERM_TARGET_BARS); job parked, not dropped.", "job": "job_20261217_0001", "ts": "2026-12-17T20:45:23Z"}
+{"kind": "intake", "text": "Accepted: lane=deploy risk=RED", "payload": {"lane": "deploy", "risk": "RED"}, "job": "job_20261217_0002", "ts": "2026-12-17T20:45:23Z"}
+{"kind": "approval_request", "text": "RED job. Needs owner key. Entry points cannot approve.", "job": "job_20261217_0002", "ts": "2026-12-17T20:45:23Z"}
+{"kind": "approval_grant", "text": "Owner approved.", "job": "job_20261217_0002", "ts": "2026-12-17T20:45:23Z"}
+{"kind": "progress", "text": "Lane 'deploy' has no target configured (HERM_TARGET_COOLIFY); job parked, not dropped.", "job": "job_20261217_0002", "ts": "2026-12-17T20:45:23Z"}
+{"kind": "intake", "text": "Accepted: lane=social risk=YELLOW", "payload": {"lane": "social", "risk": "YELLOW"}, "job": "job_20261217_0003", "ts": "2026-12-17T20:45:23Z"}
+{"kind": "progress", "text": "Lane 'social' has no target configured (HERM_TARGET_POSTIZ); job parked, not dropped.", "job": "job_20261217_0003", "ts": "2026-12-17T20:45:23Z"}
+{"kind": "result", "text": "done", "payload": {}, "job": "job_20261217_0003", "ts": "2026-12-17T20:45:23Z"}
