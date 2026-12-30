@@ -71,7 +71,7 @@ flowchart TB
 |---|---|---|---|
 | `video` | reel, clip, edit, render, shorts, faceless | BARS Studio `:4730` tools → montage-remastered / motionmaster / PeakCut | BARS owns fal.ai, MAGI-2, LTX/Wan, ACE-Step, Nano Banana |
 | `music` | play, playlist, song, soundtrack | Trail Mixx `:8080` (play) · BARS `/api/tools/music` (generate) | |
-| `social` | post, schedule, drop, caption | Postiz on `.209:5000` | drafts are GREEN; publish is YELLOW |
+| `social` | post, schedule, drop, caption | Postiz on `.209:5000` (declared route) | Direct bridge dispatch is disabled; use the existing tenant-scoped approved publishing workflow. |
 | `code` | fix, build, refactor, PR | CodeDen (Claude/Codex sessions) | PR only, never push main |
 | `deploy` | deploy, ship, restart, rollback | Coolify | **RED — two-key** |
 | `ops` | server, docker, disk, logs | `.209` / `.212` via Rainier `:8645` | read = GREEN; write = YELLOW |
@@ -81,8 +81,8 @@ flowchart TB
 
 ## 4. Risk gate (Terabithia's job — the only part of Terabithia worth keeping)
 
-- **GREEN** — read, draft, generate, list, plan. HERM runs it.
-- **YELLOW** — publish, send, write to a server, open a PR. HERM runs it and tells the owner after. Logged.
+- **GREEN** — read, draft, generate, list, plan. Bridge intake is queued by default; only a separately enrolled, authenticated, loopback work gateway may receive an explicitly enabled GREEN task with an idempotency key.
+- **YELLOW** — publish, send, write to a server, open a PR. Requires the separate owner gate before any execution; direct bridge writes stay parked until their reviewed downstream authority contracts are wired.
 - **RED** — deploy, delete, spend money, DM people, change auth, touch `pi :5433`. **Two keys:** an agent may *request* (`approval_request`); only the owner's separate key may *grant* (`approval_grant`). HERM never self-approves. No entry point can grant.
 
 ## 5. Inventory
@@ -125,6 +125,8 @@ flowchart TB
 6. If this map and reality disagree, reality wins — HERM updates this file in the same PR.
 
 ## 7. Open items HERM must resolve first
+
+- **Bridge rollout boundary:** bind loopback only; authenticate map, intake, job and SSE reads; never persist raw task/report content. Keep dispatch disabled by default, with no external gateway route until independently reviewed. In-memory job/idempotency state is not durable across restart. Direct Postiz/ops/other write adapters remain HOLD; actual work gateway address, authenticated authority, asynchronous terminal receipt, and durable replay handling must be validated before enabling dispatch.
 - ~~Where Heisenberg is defined / how StarNet accepts tasks.~~ **RESOLVED (verified in this repo):** `starnet_gateway.py` exposes `POST /v1/heisenberg/tasks` `{task, context}` (bearer), `GET /v1/heisenberg/tasks/{id}`, `POST /v1/approvals/{id}/decision`, `GET /v1/city/status`. It talks to the StarNet sidecar on `127.0.0.1:8787`. Deployed by `.github/workflows/deploy-starnet-heisenberg-vps.yml`.
 - **Role conflict to settle with the owner:** Heisenberg's own system prompt in `starnet_gateway.py` (~L223) calls itself "the owner-facing First Mate and city manager." The owner's design says **HERM is the first mate** and Heisenberg is the StarNet worker HERM assigns to. Decide which wording is canonical and change the other.
 - **Existing surfaces:** this repo's `SOUL.md`/`HEART.md` already name Command Center PWA, Telegram and BERD as owner surfaces, and Terabithia as the policy/router boundary. Dots, Duet and Instinct are **added** surfaces, not replacements. Same rule applies: surfaces are not authorities.
