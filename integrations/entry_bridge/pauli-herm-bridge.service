@@ -1,0 +1,38 @@
+[Unit]
+Description=HERM three-door entry bridge (loopback, intake-only)
+After=network.target
+ConditionPathExists=/etc/pauli-herm-bridge.env
+
+[Service]
+Type=simple
+DynamicUser=yes
+User=pauli-herm-bridge
+Group=pauli-herm-bridge
+EnvironmentFile=/etc/pauli-herm-bridge.env
+Environment=HERM_STATE_DIR=/var/lib/pauli-herm-bridge
+Environment=HERM_DISPATCH_ENABLED=false
+ExecStart=/usr/bin/python3 -B /opt/pauli-herm-bridge/herm_bridge.py
+Restart=on-failure
+RestartSec=3
+StateDirectory=pauli-herm-bridge
+StateDirectoryMode=0700
+UMask=0077
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictSUIDSGID=yes
+RestrictAddressFamilies=AF_UNIX AF_INET
+IPAddressDeny=any
+IPAddressAllow=localhost
+CapabilityBoundingSet=
+AmbientCapabilities=
+LockPersonality=yes
+SystemCallArchitectures=native
+# No public route is created by this unit. Further gateway enrollment is separately gated.
+[Install]
+WantedBy=multi-user.target

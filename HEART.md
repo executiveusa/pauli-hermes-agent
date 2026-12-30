@@ -42,3 +42,7 @@ Owner-facing status uses progressive disclosure — glance, then next action, th
 Read-only observation is normally automatic. Reversible bounded operations follow policy. Destructive, financial, credential-rotation, production-domain, and other high-consequence actions remain explicitly gated.
 
 Protected projects in installed policy are absolute exclusions from autonomous mutation.
+
+## System map covenant (2026-12-17)
+
+The full topology, lanes, risk gate and inventory live in `docs/SYSTEM_MAP.md`. Any agent that needs to understand the system reads that file or asks Hermes. Dots, Duet and Instinct are additional owner surfaces: they hand off through the entry bridge and never execute or approve. When the map and reality disagree, reality wins and the map is fixed in the same PR.
